@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Education - 32 Smiles</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            /* Theme: Deep Luxury */
+            --primary: #1A237E;
+            /* Royal Blue */
+            --primary-dark: #0D1345;
+            /* Navy */
+            --mint: #F0F4F8;
+            /* Cool White */
+            --teal: #0F172A;
+            /* Midnight Blue */
+            --light: #FFFFFF;
+            /* Pure White */
+            --dark-text: #1E293B;
+            /* Slate Text */
+            --accent: #C5A059;
+            /* Gold */
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background: linear-gradient(135deg, #ffffff, var(--mint)) !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary) !important;
+            letter-spacing: -1px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #444 !important;
+            margin: 0 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1588776814546-daab30f310ce?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            height: 60vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* --- Sections & Typography --- */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* --- Cards --- */
+        .card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border: none;
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(45, 127, 249, 0.28);
+        }
+
+        /* --- Utilities --- */
+        .cart-btn {
+            background-color: var(--primary);
+            border: none;
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .cart-btn:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        footer {
+            background-color: var(--teal);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        footer a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        footer a:hover {
+            opacity: 0.8;
+            padding-left: 5px;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--mint);
+            color: var(--dark-text);
+        }
+
+        /* Cart Modal Styling */
+        #cartModal .modal-header {
+            background: var(--primary);
+            color: white;
+        }
+
+        #cartModal .modal-content {
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .empty-cart-icon {
+            font-size: 4rem;
+            color: #dee2e6;
+        }
+
+        .cart-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-info h6 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        /* Footer Social Icons */
+        .social-icons {
+            gap: 12px;
+        }
+
+        .social-icons a {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            text-decoration: none;
+            transition: 0.25s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--dark-text);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">🦷 32 Smiles</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Patient_education.html">Patient Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Professional_education.html">Professional
+                            Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Research.html">Research</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Product.html">Products</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-primary text-white ms-3" href="Contact.html">Contact Us</a>
+                    </li>
+                    <!-- Cart Button -->
+                    <li class="nav-item ms-2">
+                        <button class="cart-btn" type="button" data-bs-toggle="modal" data-bs-target="#cartModal"
+                            title="Your Cart">
+                            <i class="bi bi-cart3"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Professional Education in Dental Care</h1>
+    </section>
+
+    <!-- Main Content Sections -->
+    <section id="basics" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Oral Hygiene Basics</h2>
+            <p class="intro-text">Daily habits like proper brushing, flossing, and diet choices form the foundation of
+                good oral health and help prevent most common problems.</p>
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://plus.unsplash.com/premium_photo-1681996023293-17d75eb0f9f4?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OTJ8fGJydXNoaW5nJTIwdGVldGh8ZW58MHx8MHx8fDA%3D" loading="lazy"
+                            class="card-img-top" alt="Proper brushing">
+                        <div class="card-body">
+                            <h5>Brush Twice Daily</h5>
+                            <p>Use soft-bristled brush and fluoride toothpaste for 2 minutes. Angle at 45° to gums and
+                                use gentle circular motions to remove plaque effectively.</p>
+                            <a href="#" class="btn btn-primary">Learn Technique</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://plus.unsplash.com/premium_photo-1702598789829-2bf7df78df4c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fEZsb3NzfGVufDB8fDB8fHww" loading="lazy"
+                            class="card-img-top" alt="Flossing">
+                        <div class="card-body">
+                            <h5>Floss Every Day</h5>
+                            <p>Clean between teeth to remove food and plaque brushing misses. Use 18 inches of floss,
+                                curve in C-shape around each tooth, and slide gently gumline.</p>
+                            <a href="#" class="btn btn-primary">Flossing Guide</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://plus.unsplash.com/premium_photo-1661577105991-3aad1cd0247c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8c21hcnQlMjBlYXRpbmd8ZW58MHx8MHx8fDA%3D" loading="lazy" class="card-img-top"
+                            alt="Healthy diet">
+                        <div class="card-body">
+                            <h5>Smart Eating Habits</h5>
+                            <p>Limit sugary snacks/drinks, drink water after meals, and choose tooth-friendly foods like
+                                cheese, nuts, and crunchy veggies to protect enamel.</p>
+                            <a href="#" class="btn btn-primary">Diet Tips</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Common Problems & Prevention</h2>
+            <p class="intro-text">Early awareness and prevention can stop most dental issues before they become painful
+                or expensive.</p>
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://plus.unsplash.com/premium_photo-1661768526823-8e7941279818?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fFRvb3RoJTIwRGVjYXl8ZW58MHx8MHx8fDA%3D" loading="lazy" class="card-img-top"
+                            alt="Tooth decay">
+                        <div class="card-body">
+                            <h5>Cavities (Tooth Decay)</h5>
+                            <p>Caused by plaque acids. Prevent with fluoride, brushing/flossing, and limiting sugar.
+                                Early signs: sensitivity or dark spots.</p>
+                            <a href="#" class="btn btn-primary">Prevention Steps</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://plus.unsplash.com/premium_photo-1667511004065-e17909bff54d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fEd1bSUyMERpc2Vhc2V8ZW58MHx8MHx8fDA%3D" loading="lazy" class="card-img-top"
+                            alt="Gum disease">
+                        <div class="card-body">
+                            <h5>Gum Disease</h5>
+                            <p>Starts with bleeding gums (gingivitis). Prevent by daily cleaning and regular check-ups.
+                                Advanced cases can lead to tooth loss.</p>
+                            <a href="#" class="btn btn-primary">Spot the Signs</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://plus.unsplash.com/premium_photo-1674998805052-23ea88091da2?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8ZGVudGlzdCUyMEJydXNoJTIwdG9uZ3VlfGVufDB8fDB8fHww" loading="lazy" class="card-img-top"
+                            alt="Bad breath">
+                        <div class="card-body">
+                            <h5>Bad Breath & Sensitivity</h5>
+                            <p>Often from poor hygiene or dry mouth. Brush tongue, stay hydrated, and use mouthwash for
+                                fresh breath and comfort.</p>
+                            <a href="#" class="btn btn-primary">Daily Fixes</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Special Care for Kids & Seniors</h2>
+            <p class="intro-text">Tailored tips for different life stages to build lifelong healthy habits.</p>
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <img src="https://jadekimdds.com/wp-content/uploads/2013/08/iStock_000022286276Small.jpg" loading="lazy"
+                            class="card-img-top" alt="Child brushing">
+                        <div class="card-body">
+                            <h5>For Children</h5>
+                            <p>Use rice-grain sized fluoride toothpaste (under 3), pea-size (3+), supervise brushing
+                                until age 7–8, and start flossing when teeth touch. Limit sweets and schedule first
+                                dental visit by age 1.</p>
+                            <a href="#" class="btn btn-primary">Kids Tips</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <img src="https://img.truckersnews.com/files/base/randallreilly/all/image/2014/10/tn.brush-teeth.png?auto=format%2Ccompress&q=70&w=400" loading="lazy" class="card-img-top"
+                            alt="Senior oral care">
+                        <div class="card-body">
+                            <h5>For Seniors</h5>
+                            <p>Deal with dry mouth, receding gums, or dentures? Brush gently twice daily, floss or use
+                                interdental tools, stay hydrated, and visit dentist regularly to catch issues early.</p>
+                            <a href="#" class="btn btn-primary">Senior Guide</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty & Student Resources -->
+    <section class="bg-light section-padding">
+        <div class="container">
+            <div class="row">
+
+                <!-- Faculty -->
+                <div class="col-md-6">
+                    <h3 style="color: var(--primary);">Faculty Resources</h3>
+                    <ul class="list-group">
+                        <li class="list-group-item list-group-item-action" data-bs-toggle="modal"
+                            data-bs-target="#lectureModal">Lecture Notes & Presentations</li>
+                        <li class="list-group-item list-group-item-action" data-bs-toggle="modal"
+                            data-bs-target="#assessmentModal">Assessment Guidelines</li>
+                        <li class="list-group-item list-group-item-action" data-bs-toggle="modal"
+                            data-bs-target="#demoModal">Clinical Demonstration Videos</li>
+                        <li class="list-group-item list-group-item-action" data-bs-toggle="modal"
+                            data-bs-target="#researchModal">Research Publications</li>
+                    </ul>
+                </div>
+
+                <!-- Student -->
+                <div class="col-md-6">
+                    <h3 style="color: var(--primary);">Student Resources</h3>
+                    <ul class="list-group">
+                        <li class="list-group-item list-group-item-action" data-bs-toggle="modal"
+                            data-bs-target="#studyModal">Study Materials & eBooks</li>
+                        <li class="list-group-item list-group-item-action" data-bs-toggle="modal"
+                            data-bs-target="#labModal">Practical Lab Manuals</li>
+                        <li class="list-group-item list-group-item-action" data-bs-toggle="modal"
+                            data-bs-target="#assignmentModal">Assignments & Case Studies</li>
+                        <li class="list-group-item list-group-item-action" data-bs-toggle="modal"
+                            data-bs-target="#certificationModal">Online Certification Tests</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="text-center mb-5" style="color: var(--primary);">
+                <i class="fa-solid fa-heart-pulse me-2" style="color: var(--primary);"></i>
+                Case Studies
+            </h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card shadow" data-bs-toggle="modal" data-bs-target="#dentalModal">
+                        <div class="card-body">
+                            <h5>Dental Implant Success Story</h5>
+                            <p>Complete treatment planning and final outcome explanation.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card shadow" data-bs-toggle="modal" data-bs-target="#gumModal">
+                        <div class="card-body">
+                            <h5>Gum Disease Treatment Plan</h5>
+                            <p>Step-by-step periodontal management approach.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="py-5" style="background-color: var(--teal); color: white;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>32Smiles.com</h5>
+                    <p>Healthy Smiles Start Here</p>
+                    <div class="social-icons d-flex flex-wrap mt-3">
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                            <i class="bi bi-tiktok"></i>
+                        </a>
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"
+                            aria-label="YouTube">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                            aria-label="LinkedIn">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h6>Site Map</h6>
+                    <p><a href="index.html" class="text-white">Home</a></p>
+                    <p><a href="Patient_education.html" class="text-white">Patient Education</a></p>
+                    <p><a href="Professional_education.html" class="text-white">Professional Education</a></p>
+                    <p><a href="Research.html" class="text-white">Research</a></p>
+                    <p><a href="Product.html" class="text-white">Products</a></p>
+                    <p><a href="Contact.html" class="text-white">Contact Us</a></p>
+                </div>
+                <div class="col-md-3">
+                    <h6>Contact</h6>
+                    <p><a href="mailto:info@32smiles.com" class="text-white">info@32smiles.com</a></p>
+                    <p>+92-300-1234567</p>
+                </div>
+                <div class="col-md-3">
+                    <h6>Address</h6>
+                    <p>
+                        <a href="https://www.google.com/maps/search/?api=1&query=32+Smiles+Dental+Hub%2C+Plot+45-C%2C+Street+9%2C+Saba+Commercial+Area%2C+Phase+V%2C+DHA%2C+Karachi%2C+Pakistan"
+                            target="_blank" rel="noopener noreferrer" class="text-white"
+                            style="text-decoration: underline; text-decoration-style: dotted; transition: all 0.3s;">
+                            32 Smiles Dental Hub<br>Plot 45-C, Street 9, Saba Commercial Area,<br>Phase V, DHA, Karachi,
+                            Pakistan
+                        </a>
+                    </p>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.3);">
+            <p class="text-center small mb-0">© 2026 32Smiles.com | Student Project</p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="cartModalLabel fw-bold"><i class="bi bi-bag-heart me-2"></i>Your
+                        Shopping Cart</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="cart-items-container">
+                        <div class="text-center py-5">
+                            <i class="bi bi-cart-x empty-cart-icon d-block mb-3"></i>
+                            <p class="text-muted">Your cart is currently empty.</p>
+                            <a href="product.html" class="btn btn-outline-primary btn-sm rounded-pill">Browse
+                                Products</a>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+                    <div class="d-flex justify-content-between align-items-center fw-bold fs-5">
+                        <span>Total:</span>
+                        <span class="text-primary" id="cart-total-amount">$0.00</span>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary rounded-pill px-4">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        (function () {
+            document.querySelectorAll('a[href="#"]').forEach(function (a) {
+                a.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+
+
+            document.querySelectorAll('button, a.btn').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    if (el.tagName === 'A' && el.getAttribute('href') && el.getAttribute('href') !== '#') return;
+                    if (el.getAttribute('data-bs-toggle')) return;
+
+
+                    if (el.tagName === 'BUTTON' && (el.textContent || '').trim().toLowerCase() === 'checkout') {
+                        window.location.href = 'product.html';
+                        return;
+                    }
+
+
+                }, { passive: true });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

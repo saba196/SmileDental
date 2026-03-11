@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Education - 32 Smiles</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            /* Theme: Deep Luxury */
+            --primary: #1A237E;
+            /* Royal Blue */
+            --primary-dark: #0D1345;
+            /* Navy */
+            --mint: #F0F4F8;
+            /* Cool White */
+            --teal: #0F172A;
+            /* Midnight Blue */
+            --light: #FFFFFF;
+            /* Pure White */
+            --dark-text: #1E293B;
+            /* Slate Text */
+            --accent: #C5A059;
+            /* Gold */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background: linear-gradient(135deg, #ffffff, var(--mint)) !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary) !important;
+            letter-spacing: -1px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #444 !important;
+            margin: 0 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=2000') no-repeat center center/cover;
+            padding: 160px 0 100px;
+            color: white;
+            text-align: center;
+        }
+
+        /* --- Sections & Typography --- */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* --- Cards --- */
+        .card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border: none;
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(45, 127, 249, 0.3);
+        }
+
+        /* --- Utilities --- */
+        .cart-btn {
+            background-color: var(--primary);
+            border: none;
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .cart-btn:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        footer {
+            background-color: var(--teal);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        footer a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        footer a:hover {
+            opacity: 0.8;
+            padding-left: 5px;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--mint);
+            color: var(--dark-text);
+        }
+
+        /* Cart Modal Styling */
+        #cartModal .modal-header {
+            background: var(--primary);
+            color: white;
+        }
+
+        #cartModal .modal-content {
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .empty-cart-icon {
+            font-size: 4rem;
+            color: #dee2e6;
+        }
+
+        .cart-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-info h6 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        /* Social links */
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .social-links a:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-2px);
+        }
+
+        a.btn,
+        button,
+        .cart-btn {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="#">🦷 32 Smiles</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Patient_education.html">Patient Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Professional_education.html">Professional
+                            Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Research.html">Research</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Product.html">Products</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-primary text-white ms-3" href="Contact.html">Contact Us</a>
+                    </li>
+                    <!-- Cart Button -->
+                    <li class="nav-item ms-2">
+                        <button class="cart-btn" type="button" data-bs-toggle="modal" data-bs-target="#cartModal"
+                            title="Your Cart">
+                            <i class="bi bi-cart3"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold">
+                <i class="fa-solid fa-tooth me-2"></i> Patient Education
+            </h1>
+            <p class="lead">Learn how to maintain a healthy smile and prevent dental problems.</p>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Why Oral Health Matters</h2>
+                <p class="text-muted mt-2">A healthy mouth contributes to your overall well-being.</p>
+            </div>
+
+            <div class="row align-items-center g-5">
+                <div class="col-md-6">
+                    <img src="https://plus.unsplash.com/premium_photo-1661581946811-fcfbfb217a75?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8b3JhbCUyMGh5Z2llbmUlMjBwcmV2ZW50cyUyMGNhdml0aWVzfGVufDB8fDB8fHww"
+                        class="img-fluid rounded-4 shadow-lg" alt="Brushing Teeth">
+                </div>
+                <div class="col-md-6">
+                    <p class="lead text-dark fw-medium">
+                        <i class="fa-solid fa-circle-check text-primary me-2"></i>
+                        Good oral hygiene prevents cavities, gum disease, and bad breath.
+                    </p>
+                    <p class="text-muted">
+                        Poor oral health can lead to serious conditions such as heart disease and diabetes. Maintaining
+                        your smile is a lifetime commitment.
+                    </p>
+                    <ul class="list-group list-group-flush mt-4">
+                        <li class="list-group-item border-0 ps-0"><i class="bi bi-check2-circle text-primary me-2"></i>
+                            Brush twice daily with fluoride toothpaste</li>
+                        <li class="list-group-item border-0 ps-0"><i class="bi bi-check2-circle text-primary me-2"></i>
+                            Floss regularly</li>
+                        <li class="list-group-item border-0 ps-0"><i class="bi bi-check2-circle text-primary me-2"></i>
+                            Visit your dentist every 6 months</li>
+                        <li class="list-group-item border-0 ps-0"><i class="bi bi-check2-circle text-primary me-2"></i>
+                            Limit sugary foods and drinks</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="mb-5">
+                <h2 class="section-title">Continuing Education & Courses</h2>
+                <p class="text-muted">Stay current with licensure requirements and master emerging trends.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://plus.unsplash.com/premium_photo-1702599052788-b119bd52137d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZGlnaXRhbCUyMGRlbnRpc3RyeSUyMGFuZCUyMEFJJTIwZGlhZ25vc3RpY3N8ZW58MHx8MHx8fDA%3D" class="card-img-top"
+                            alt="Webinar">
+                        <div class="card-body p-4">
+                            <h5>Live & On-Demand Webinars</h5>
+                            <p class="text-muted small">Topics include pain management, digital dentistry and AI
+                                diagnostics.</p>
+                            <a href="#" class="btn btn-primary btn-sm">Explore Courses</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1758206523735-079e56f2faf7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fGltcGxhbnRzJTJDJTIwYW5kJTIwYmlvYWN0aXZlfGVufDB8fDB8fHww"
+                            class="card-img-top" alt="Specialization">
+                        <div class="card-body p-4">
+                            <h5>Advanced Specializations</h5>
+                            <p class="text-muted small">Orthodontics, implants, and bioactive materials for 2025–2026.
+                            </p>
+                            <a href="#" class="btn btn-primary btn-sm">View Programs</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://plus.unsplash.com/premium_photo-1661768526823-8e7941279818?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZGVudGlzdCUyMENFJTIwUmVxdWlyZW1lbnRzJTIwR3VpZGV8ZW58MHx8MHx8fDA%3D" class="card-img-top"
+                            alt="Guide">
+                        <div class="card-body p-4">
+                            <h5>CE Requirements Guide</h5>
+                            <p class="text-muted small">Track credits and find state-approved courses for lifelong
+                                learning.</p>
+                            <a href="#" class="btn btn-primary btn-sm">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="mb-5">
+                <h2 class="section-title">Student & Faculty Resources</h2>
+                <p class="text-muted">Tools and guides for dental students and educators to excel.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5" class="card-img-top"
+                            alt="Student">
+                        <div class="card-body">
+                            <h5>Student Resources</h5>
+                            <p class="text-muted small">Exam prep, board tips, scholarships, and simulation lab guides.
+                            </p>
+                            <a href="#" class="btn btn-primary btn-sm">Access Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158" class="card-img-top"
+                            alt="Faculty">
+                        <div class="card-body">
+                            <h5>Faculty Resources</h5>
+                            <p class="text-muted small">Lesson plans, slide decks, and virtual simulation integration
+                                tips.</p>
+                            <a href="#" class="btn btn-primary btn-sm">Download Materials</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://plus.unsplash.com/premium_photo-1681967049326-0a340b5281ab?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGRlbnRpc3QlMjBDYXJlZXIlMjAlMjYlMjBXZWxsbmVzc3xlbnwwfHwwfHx8MA%3D%3D" class="card-img-top" alt="Career">
+                        <div class="card-body">
+                            <h5>Career & Wellness</h5>
+                            <p class="text-muted small">Resume building, ethics, and stress management for long-term
+                                success.</p>
+                            <a href="#" class="btn btn-primary btn-sm">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">Real Case Studies & Clinical Challenges</h2>
+            <div class="row g-4 mt-2">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1629909615957-be38d48fbbe6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjZ8fGRlbnRpc3QlMjBQZXJpLWltcGxhbnRpdGlzJTIwTWFuYWdlbWVudHxlbnwwfHwwfHx8MA%3D%3D" class="card-img-top" alt="Implant">
+                        <div class="card-body">
+                            <h5>Peri-implantitis Management</h5>
+                            <p class="text-muted small">Treatment steps and outcomes for complex restorations.</p>
+                            <a href="#" class="btn btn-primary btn-sm">View Case</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://plus.unsplash.com/premium_photo-1673728788984-6d6540186c95?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZGVudGlzdCUyMFBlcmktaW1wbGFudGl0aXMlMjBNYW5hZ2VtZW50fGVufDB8fDB8fHww" class="card-img-top" alt="Ortho">
+                        <div class="card-body">
+                            <h5>Orthodontic Aligner Correction</h5>
+                            <p class="text-muted small">Step-by-step progression and final results.</p>
+                            <a href="#" class="btn btn-primary btn-sm">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1739902526173-06750b78cfb7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fEVuZG9kb250aWMlMjBUcmF1bWElMjBSZWNvdmVyeXxlbnwwfHwwfHx8MA%3D%3D" class="card-img-top" alt="Endo">
+                        <div class="card-body">
+                            <h5>Endodontic Trauma Recovery</h5>
+                            <p class="text-muted small">Diagnosis to full rehabilitation with modern techniques.</p>
+                            <a href="#" class="btn btn-primary btn-sm">Read Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container text-center">
+            <h2 class="section-title">
+                <i class="fa-solid fa-user-doctor me-2"></i> Common Dental Problems
+            </h2>
+            <div class="row g-4 mt-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-light bg-light">
+                        <div class="card-body">
+                            <h5 class="fw-bold">Tooth Decay</h5>
+                            <p class="text-muted">Caused by plaque buildup leading to cavities and pain.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-light bg-light">
+                        <div class="card-body">
+                            <h5 class="fw-bold">Gum Disease</h5>
+                            <p class="text-muted">Infection of gums causing swelling, bleeding, and tooth loss.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-light bg-light">
+                        <div class="card-body">
+                            <h5 class="fw-bold">Tooth Sensitivity</h5>
+                            <p class="text-muted">Pain when consuming hot, cold, or sweet foods.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-md-3">
+                    <div class="card h-100 p-3">
+                        <i class="bi bi-apple fs-1 text-primary mb-2"></i>
+                        <h5 class="fw-bold">Healthy Diet</h5>
+                        <p class="text-muted small">Avoid sugar and drink plenty of water.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 p-3">
+                        <i class="bi bi-calendar-check fs-1 text-primary mb-2"></i>
+                        <h5 class="fw-bold">Regular Checkups</h5>
+                        <p class="text-muted small">Early detection prevents serious complications.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 p-3">
+                        <i class="bi bi-droplet fs-1 text-primary mb-2"></i>
+                        <h5 class="fw-bold">Use Mouthwash</h5>
+                        <p class="text-muted small">Reduces bacteria and keeps breath fresh.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 p-3">
+                        <i class="bi bi-arrow-repeat fs-1 text-primary mb-2"></i>
+                        <h5 class="fw-bold">Replace Toothbrush</h5>
+                        <p class="text-muted small">Change your toothbrush every 3 months.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-comments me-2"></i> Frequently Asked Questions
+                </h2>
+            </div>
+            <div class="accordion mx-auto" id="faqAccordion" style="max-width: 800px;">
+                <div class="accordion-item shadow-sm mb-3 border-0">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button rounded" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq1">
+                            How often should I visit the dentist?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            It is recommended to visit your dentist every 6 months for a routine checkup and cleaning.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item shadow-sm mb-3 border-0">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq2">
+                            What causes bad breath?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            Poor oral hygiene, gum disease, and certain foods can cause bad breath.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item shadow-sm mb-3 border-0">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq3">
+                            Can teeth whitening damage my teeth?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            When done properly under professional guidance, teeth whitening is safe. Overuse of strong
+                            bleaching products may cause sensitivity.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item shadow-sm mb-3 border-0">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq4">
+                            Are electric toothbrushes better than manual ones?
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            Both can clean effectively, but electric models often make it easier to maintain consistent
+                            technique.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background-color: var(--teal); color: white;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>32Smiles.com</h5>
+                    <p>Healthy Smiles Start Here</p>
+
+                    <div class="d-flex gap-3 mt-3 social-links">
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+                            class="text-white fs-4" aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+                            class="text-white fs-4" aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                            class="text-white fs-4" aria-label="LinkedIn">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"
+                            class="text-white fs-4" aria-label="YouTube">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </div>
+
+                </div>
+                <div class="col-md-3">
+                    <h6>Site Map</h6>
+                    <p><a href="index.html" class="text-white">Home</a></p>
+                    <p><a href="Patient_education.html" class="text-white">Patient Education</a></p>
+                    <p><a href="Professional_education.html" class="text-white">Professional Education</a></p>
+                    <p><a href="Research.html" class="text-white">Research</a></p>
+                    <p><a href="Product.html" class="text-white">Products</a></p>
+                    <p><a href="Contact.html" class="text-white">Contact Us</a></p>
+                </div>
+                <div class="col-md-3">
+                    <h6>Contact</h6>
+                    <p><a href="mailto:info@32smiles.com" class="text-white">info@32smiles.com</a></p>
+                    <p>+92-300-1234567</p>
+                </div>
+                <div class="col-md-3">
+                    <h6>Address</h6>
+                    <p>
+                        <a href="https://www.google.com/maps/search/?api=1&query=32+Smiles+Dental+Hub%2C+Plot+45-C%2C+Street+9%2C+Saba+Commercial+Area%2C+Phase+V%2C+DHA%2C+Karachi%2C+Pakistan"
+                            target="_blank" rel="noopener noreferrer" class="text-white"
+                            style="text-decoration: underline; text-decoration-style: dotted; transition: all 0.3s;">
+                            32 Smiles Dental Hub<br>Plot 45-C, Street 9, Saba Commercial Area,<br>Phase V, DHA, Karachi,
+                            Pakistan
+                        </a>
+                    </p>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.3);">
+            <p class="text-center small mb-0">© 2026 32Smiles.com | Student Project</p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="cartModalLabel fw-bold"><i class="bi bi-bag-heart me-2"></i>Your
+                        Shopping Cart</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="cart-items-container">
+                        <div class="text-center py-5">
+                            <i class="bi bi-cart-x empty-cart-icon d-block mb-3"></i>
+                            <p class="text-muted">Your cart is currently empty.</p>
+                            <a href="product.html" class="btn btn-outline-primary btn-sm rounded-pill">Browse
+                                Products</a>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+                    <div class="d-flex justify-content-between align-items-center fw-bold fs-5">
+                        <span>Total:</span>
+                        <span class="text-primary" id="cart-total-amount">$0.00</span>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-4">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary rounded-pill px-4">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        (function () {
+            document.querySelectorAll('a[href="#"]').forEach(function (a) {
+                a.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+
+            document.querySelectorAll('button, a.btn').forEach(function (el) {
+                el.addEventListener('click', function () {
+
+                    if (el.tagName === 'A' && el.getAttribute('href') && el.getAttribute('href') !== '#') return;
+                    if (el.getAttribute('data-bs-toggle')) return;
+
+
+                    if (el.tagName === 'BUTTON' && (el.textContent || '').trim().toLowerCase() === 'checkout') {
+                        window.location.href = 'product.html';
+                        return;
+                    }
+
+                }, { passive: true });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
